@@ -1,27 +1,21 @@
 import Navbar from "./components/common/Navbar";
 import Hero from "./components/home/Hero";
-import LibrarySearch from "./components/home/LibrarySearch";
-import Stats from "./components/home/Stats";
+import Bookshelf from "./components/home/Bookshelf";
+import NextBooks from "./components/home/NextBooks";
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#f6f1e8]">
 
       <Navbar />
 
       <main>
+
         <Hero />
 
-        <LibrarySearch />
+        <Bookshelf />
 
-        <Stats />
-
-        {/* Temporary section */}
-        <section className="flex min-h-[300px] items-center justify-center bg-white">
-          <h2 className="text-3xl font-bold text-slate-900">
-            More sections coming next...
-          </h2>
-        </section>
+        <NextBooks />
 
       </main>
 

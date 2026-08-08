@@ -1,114 +1,111 @@
-import React, { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { BookOpen, Menu, X } from "lucide-react";
-
-const LINKS = [
-    { label: "Home", path: "/" },
-    { label: "Books", path: "/books" },
-    { label: "Dashboard", path: "/dashboard" },
-];
+import { Menu, X, Search, BookOpen } from "lucide-react";
+import { useState } from "react";
 
 export default function Navbar() {
-    const navigate = useNavigate();
-    const location = useLocation();
     const [open, setOpen] = useState(false);
 
     return (
-        <header className="sticky top-0 z-40 border-b border-[#E7DFCE] bg-[#FBF7EF]/95 backdrop-blur">
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-                {/* Wordmark */}
-                <button
-                    onClick={() => navigate("/")}
-                    className="flex items-center gap-2"
-                >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#8B6F47] text-[#F7F1E6]">
-                        <BookOpen size={17} strokeWidth={2} />
-                    </span>
-                    <span
-                        className="text-[18px] font-semibold text-[#2B2620]"
-                        style={{ fontFamily: "'Fraunces', serif" }}
-                    >
-                        Libora
-                    </span>
-                </button>
+        <header className="absolute left-0 right-0 top-0 z-50">
 
-                {/* Desktop links */}
-                <nav className="hidden items-center gap-1 md:flex">
-                    {LINKS.map(({ label, path }) => {
-                        const active = location.pathname === path;
-                        return (
-                            <button
-                                key={label}
-                                onClick={() => navigate(path)}
-                                className={`rounded-md px-3.5 py-2 text-[13.5px] font-medium transition-colors ${active
-                                        ? "text-[#2F6FED]"
-                                        : "text-[#5C5347] hover:text-[#2B2620]"
-                                    }`}
-                            >
-                                {label}
-                            </button>
-                        );
-                    })}
-                </nav>
+            <div className="mx-auto max-w-[1400px] px-6 pt-6 lg:px-10">
 
-                {/* Auth actions */}
-                <div className="hidden items-center gap-2 md:flex">
+                <div className="flex items-center justify-between border border-[#d8c7a3]/40 bg-[#211a16]/40 px-5 py-4 backdrop-blur-md lg:px-7">
+
+                    {/* Logo */}
+                    <div className="flex items-center gap-3 text-[#eee3cb]">
+
+                        <BookOpen size={21} strokeWidth={1.4} />
+
+                        <div>
+                            <div className="font-serif text-xl tracking-wide">
+                                LIBRARIA
+                            </div>
+
+                            <div className="text-[8px] uppercase tracking-[0.35em] text-[#bca97c]">
+                                Digital Library
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {/* Desktop Navigation */}
+                    <nav className="hidden items-center gap-9 lg:flex">
+
+                        {["Home", "Books", "Categories", "Resources", "Dashboard"].map(
+                            (item) => (
+                                <a
+                                    key={item}
+                                    href="#"
+                                    className="text-xs tracking-wide text-[#e6ddca]/80 transition hover:text-[#d6c08a]"
+                                >
+                                    {item}
+                                </a>
+                            )
+                        )}
+
+                    </nav>
+
+                    {/* Actions */}
+                    <div className="hidden items-center gap-3 lg:flex">
+
+                        <button className="rounded-full border border-[#d8c7a3]/40 p-2.5 text-[#eee3cb] transition hover:bg-white/10">
+                            <Search size={16} />
+                        </button>
+
+                        <button className="border border-[#d8c7a3]/50 px-5 py-2.5 text-xs uppercase tracking-wider text-[#eee3cb] transition hover:bg-[#d6c08a] hover:text-[#211a16]">
+                            Login
+                        </button>
+
+                        <button className="bg-[#d6c08a] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#211a16] transition hover:bg-[#ead7a8]">
+                            Register
+                        </button>
+
+                    </div>
+
+                    {/* Mobile */}
                     <button
-                        onClick={() => navigate("/login")}
-                        className="rounded-md border border-[#E7DFCE] bg-white px-4 py-2 text-[13px] font-medium text-[#2B2620] transition-colors hover:border-[#C9A876]"
+                        onClick={() => setOpen(!open)}
+                        className="text-[#eee3cb] lg:hidden"
                     >
-                        Login
+                        {open ? <X /> : <Menu />}
                     </button>
-                    <button
-                        onClick={() => navigate("/register")}
-                        className="rounded-md bg-[#2F6FED] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#1B3F91]"
-                    >
-                        Register
-                    </button>
+
                 </div>
 
-                {/* Mobile toggle */}
-                <button
-                    className="md:hidden text-[#2B2620]"
-                    onClick={() => setOpen((v) => !v)}
-                >
-                    {open ? <X size={22} /> : <Menu size={22} />}
-                </button>
+                {open && (
+                    <div className="border-x border-b border-[#d8c7a3]/30 bg-[#211a16] p-6 lg:hidden">
+
+                        <div className="flex flex-col gap-5">
+
+                            {["Home", "Books", "Categories", "Resources", "Dashboard"].map(
+                                (item) => (
+                                    <a
+                                        key={item}
+                                        href="#"
+                                        className="text-sm text-[#e6ddca]"
+                                    >
+                                        {item}
+                                    </a>
+                                )
+                            )}
+
+                            <div className="flex gap-3 pt-3">
+                                <button className="flex-1 border border-[#d8c7a3]/40 py-3 text-sm text-white">
+                                    Login
+                                </button>
+
+                                <button className="flex-1 bg-[#d6c08a] py-3 text-sm text-[#211a16]">
+                                    Register
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                )}
+
             </div>
 
-            {/* Mobile menu */}
-            {open && (
-                <div className="border-t border-[#E7DFCE] bg-[#FBF7EF] px-6 py-4 md:hidden">
-                    <nav className="flex flex-col gap-1">
-                        {LINKS.map(({ label, path }) => (
-                            <button
-                                key={label}
-                                onClick={() => {
-                                    navigate(path);
-                                    setOpen(false);
-                                }}
-                                className="rounded-md px-3 py-2.5 text-left text-[14px] font-medium text-[#2B2620] hover:bg-[#F0E9D8]"
-                            >
-                                {label}
-                            </button>
-                        ))}
-                        <div className="mt-2 flex gap-2 border-t border-[#E7DFCE] pt-3">
-                            <button
-                                onClick={() => navigate("/login")}
-                                className="flex-1 rounded-md border border-[#E7DFCE] bg-white px-4 py-2 text-[13px] font-medium text-[#2B2620]"
-                            >
-                                Login
-                            </button>
-                            <button
-                                onClick={() => navigate("/register")}
-                                className="flex-1 rounded-md bg-[#2F6FED] px-4 py-2 text-[13px] font-medium text-white"
-                            >
-                                Register
-                            </button>
-                        </div>
-                    </nav>
-                </div>
-            )}
         </header>
     );
 }

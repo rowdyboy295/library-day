@@ -1,4 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 @import "tailwindcss";
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #292522;
+  background: #f6f1e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -6,6 +20,15 @@ html {
 
 body {
   margin: 0;
-  background: #F8FAFC;
-  font-family: Inter, sans-serif;
+  background: #f6f1e8;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #b59a62;
+  color: white;
 }

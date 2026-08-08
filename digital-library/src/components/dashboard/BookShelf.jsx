@@ -1,54 +1,146 @@
-import React from "react";
-import { ChevronRight } from "lucide-react";
-import BookCard from "./BookCard";
+import { ArrowRight, Heart, Star } from "lucide-react";
 
-export default function BookShelf({ title, books, size = "md", showViewAll = true, onViewAll }) {
+const books = [
+    {
+        title: "The Design of Everyday Things",
+        author: "Don Norman",
+        image:
+            "https://covers.openlibrary.org/b/isbn/9780465050659-L.jpg",
+    },
+    {
+        title: "Clean Code",
+        author: "Robert C. Martin",
+        image:
+            "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg",
+    },
+    {
+        title: "Atomic Habits",
+        author: "James Clear",
+        image:
+            "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    },
+    {
+        title: "The Psychology of Money",
+        author: "Morgan Housel",
+        image:
+            "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+    },
+    {
+        title: "Deep Work",
+        author: "Cal Newport",
+        image:
+            "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",
+    },
+];
+
+export default function Bookshelf() {
     return (
-        <section className="mb-9">
-            <div className="mb-3 flex items-center justify-between">
-                <h2
-                    className="text-[15px] font-semibold text-[#2B2620]"
-                    style={{ fontFamily: "'Fraunces', serif" }}
-                >
-                    {title}
-                </h2>
-                {showViewAll && (
-                    <button
-                        onClick={onViewAll}
-                        className="flex items-center gap-0.5 text-[12px] font-medium text-[#8C8375] transition-colors hover:text-[#2F6FED]"
-                    >
-                        Full shelf
-                        <ChevronRight size={14} />
-                    </button>
-                )}
-            </div>
+        <section className="bg-[#f6f1e8] px-6 py-28 lg:px-12">
 
-            {/* books resting on the shelf */}
-            <div className="relative pb-5">
-                <div className="flex gap-4 overflow-x-auto pb-3 pl-1 pr-1 [scrollbar-width:thin]">
-                    {books.map((book, i) => (
-                        <BookCard
-                            key={book.title + i}
-                            title={book.title}
-                            author={book.author}
-                            size={size}
-                            paletteIndex={book.paletteIndex}
-                            progress={book.progress}
-                        />
-                    ))}
+            <div className="mx-auto max-w-[1400px]">
+
+                {/* Section Header */}
+                <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+
+                    <div>
+
+                        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#a58b5a]">
+                            Your Collection
+                        </p>
+
+                        <h2 className="font-serif text-5xl text-[#30251f]">
+                            Continue Reading
+                        </h2>
+
+                        <p className="mt-3 max-w-lg text-sm leading-6 text-[#81776d]">
+                            Pick up where you left off or explore something
+                            new from our curated digital shelves.
+                        </p>
+
+                    </div>
+
+                    <button className="flex items-center gap-2 text-sm font-semibold text-[#69583d]">
+                        View full shelf
+                        <ArrowRight size={16} />
+                    </button>
+
                 </div>
 
-                {/* the wood plank */}
-                <div
-                    className="absolute bottom-0 left-0 h-3 w-full rounded-sm"
-                    style={{
-                        background:
-                            "linear-gradient(180deg, #C9A876 0%, #A9835A 55%, #8B6F47 100%)",
-                        boxShadow:
-                            "0 6px 10px -4px rgba(43,38,32,0.35), inset 0 1px 0 rgba(255,255,255,0.25)",
-                    }}
-                />
+                {/* Bookshelf */}
+                <div className="relative">
+
+                    <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5">
+
+                        {books.map((book, index) => (
+                            <div
+                                key={book.title}
+                                className={`group ${index === 4 ? "hidden md:block" : ""
+                                    }`}
+                            >
+
+                                {/* Book */}
+                                <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-[#ddd1bd] shadow-md transition duration-500 group-hover:-translate-y-3 group-hover:shadow-2xl">
+
+                                    <img
+                                        src={book.image}
+                                        alt={book.title}
+                                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                    />
+
+                                    {/* Overlay */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+
+                                    {/* Favorite */}
+                                    <button className="absolute right-3 top-3 rounded-full bg-white/90 p-2 opacity-0 shadow transition group-hover:opacity-100">
+                                        <Heart size={15} />
+                                    </button>
+
+                                    {/* Availability */}
+                                    <span className="absolute bottom-3 left-3 rounded-full bg-[#e6d8b8]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#403528]">
+                                        Available
+                                    </span>
+
+                                </div>
+
+                                {/* Info */}
+                                <div className="mt-4">
+
+                                    <h3 className="line-clamp-1 font-semibold text-[#30251f]">
+                                        {book.title}
+                                    </h3>
+
+                                    <p className="mt-1 text-xs text-[#81776d]">
+                                        {book.author}
+                                    </p>
+
+                                    <div className="mt-2 flex items-center gap-1">
+
+                                        <Star
+                                            size={13}
+                                            fill="currentColor"
+                                            className="text-[#a58b5a]"
+                                        />
+
+                                        <span className="text-xs font-medium text-[#69583d]">
+                                            4.8
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        ))}
+
+                    </div>
+
+                    {/* Wooden shelf */}
+                    <div className="mt-8 h-3 rounded-full bg-gradient-to-b from-[#cdbb99] to-[#9f8a66] shadow-lg" />
+
+                </div>
+
             </div>
+
         </section>
     );
 }

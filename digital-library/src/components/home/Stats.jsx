@@ -1,31 +1,63 @@
-import React from "react";
-import { BookOpen, Users, LibraryBig, Star } from "lucide-react";
+import {
+    BookOpen,
+    Users,
+    Layers3,
+    Download,
+} from "lucide-react";
 
-const STATS = [
-    { label: "Titles in the catalog", value: "2,450+", icon: BookOpen },
-    { label: "Active readers", value: "15,000+", icon: Users },
-    { label: "Categories to explore", value: "38", icon: LibraryBig },
-    { label: "Average shelf rating", value: "4.8", icon: Star },
+const stats = [
+    {
+        icon: BookOpen,
+        value: "120K+",
+        label: "Books Available",
+    },
+    {
+        icon: Users,
+        value: "15K+",
+        label: "Active Members",
+    },
+    {
+        icon: Layers3,
+        value: "350+",
+        label: "Categories",
+    },
+    {
+        icon: Download,
+        value: "1M+",
+        label: "Downloads",
+    },
 ];
 
 export default function Stats() {
     return (
-        <section className="border-y border-[#E7DFCE] bg-[#FBF7EF] px-6 py-14">
-            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 md:grid-cols-4">
-                {STATS.map(({ label, value, icon: Icon }) => (
-                    <div key={label} className="text-center">
-                        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#F0E9D8] text-[#8B6F47]">
-                            <Icon size={19} />
-                        </div>
-                        <p
-                            className="text-[26px] font-semibold text-[#2B2620]"
-                            style={{ fontFamily: "'Fraunces', serif" }}
+        <section className="bg-slate-50 px-6 py-20">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 lg:grid-cols-4">
+
+                {stats.map((stat) => {
+                    const Icon = stat.icon;
+
+                    return (
+                        <div
+                            key={stat.label}
+                            className="group rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5"
                         >
-                            {value}
-                        </p>
-                        <p className="mt-1 text-[12.5px] text-[#8C8375]">{label}</p>
-                    </div>
-                ))}
+
+                            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
+                                <Icon size={21} />
+                            </div>
+
+                            <h3 className="text-2xl font-bold tracking-tight text-slate-900">
+                                {stat.value}
+                            </h3>
+
+                            <p className="mt-1 text-sm text-slate-500">
+                                {stat.label}
+                            </p>
+
+                        </div>
+                    );
+                })}
+
             </div>
         </section>
     );

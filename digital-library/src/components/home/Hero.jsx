@@ -1,103 +1,176 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowRight, Play } from "lucide-react";
-import BookCard from "../dashboard/BookCard";
-
-const SHELF_PREVIEW = [
-    { title: "The Design of Everyday Things", author: "Don Norman", paletteIndex: 2 },
-    { title: "1984", author: "George Orwell", paletteIndex: 1 },
-    { title: "The Hobbit", author: "J.R.R. Tolkien", paletteIndex: 4 },
-    { title: "Wired Deep", author: "T. Okafor", paletteIndex: 0 },
-];
+import {
+    ArrowRight,
+    Clock3,
+    Search,
+    BookOpen,
+} from "lucide-react";
 
 export default function Hero() {
-    const navigate = useNavigate();
-
     return (
-        <section className="bg-[#F7F1E6] px-6 pt-16 pb-20 md:pt-24">
-            <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
-                {/* Left: copy */}
-                <div>
-                    <span className="mb-5 inline-block rounded-full border border-[#E7DFCE] bg-white px-4 py-1.5 text-[12.5px] font-medium text-[#8B6F47]">
-                        A library that feels like yours
-                    </span>
+        <section
+            id="home"
+            className="relative min-h-[760px] overflow-hidden bg-[#211a16]"
+        >
 
-                    <h1
-                        className="text-[44px] font-semibold leading-[1.08] text-[#2B2620] md:text-[58px]"
-                        style={{ fontFamily: "'Fraunces', serif" }}
-                    >
-                        Every shelf,
+            {/* Background Image */}
+            <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{
+                    backgroundImage: "url('/images/antique-library.jpg')",
+                }}
+            />
+
+            {/* Dark overlay */}
+            <div className="absolute inset-0 bg-[#120f0c]/65" />
+
+            {/* Warm overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#1c1713]/30 via-[#211a16]/30 to-[#211a16]/90" />
+
+            {/* Main content */}
+            <div className="relative z-10 mx-auto flex min-h-[760px] max-w-[1400px] items-center px-6 pb-20 pt-32 lg:px-12">
+
+                <div className="w-full">
+
+                    {/* Top Label */}
+                    <div className="mb-8 flex items-center gap-4">
+
+                        <div className="h-px w-14 bg-[#d6c08a]" />
+
+                        <span className="text-xs uppercase tracking-[0.35em] text-[#d6c08a]">
+                            Digital Library · Est. 2026
+                        </span>
+
+                    </div>
+
+                    {/* Main Heading */}
+                    <h1 className="max-w-5xl font-serif text-6xl font-medium leading-[0.9] tracking-tight text-[#f4ead5] sm:text-7xl lg:text-[105px]">
+
+                        Knowledge
                         <br />
-                        <span className="text-[#8B6F47]">every story,</span>
+
+                        <span className="italic text-[#d6c08a]">
+                            never goes
+                        </span>
+
                         <br />
-                        in one place.
+
+                        out of style.
+
                     </h1>
 
-                    <p className="mt-6 max-w-md text-[16px] leading-relaxed text-[#5C5347]">
-                        Track what you're reading, line up what's next, and keep every
-                        book you've finished on a shelf you'll actually want to look at.
+                    {/* Description */}
+                    <p className="mt-10 max-w-xl text-base leading-7 text-[#e5dccb]/75 lg:text-lg">
+
+                        A modern digital library inspired by the timeless
+                        beauty of traditional reading spaces. Discover,
+                        borrow, read and manage knowledge from anywhere.
+
                     </p>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-3">
-                        <button
-                            onClick={() => navigate("/dashboard")}
-                            className="flex items-center gap-2 rounded-md bg-[#2F6FED] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#1B3F91]"
-                        >
-                            Go to my library
-                            <ArrowRight size={16} />
+                    {/* Buttons */}
+                    <div className="mt-9 flex flex-wrap gap-4">
+
+                        <button className="group flex items-center gap-3 bg-[#d6c08a] px-7 py-4 text-sm font-semibold uppercase tracking-wider text-[#211a16] transition hover:bg-[#ead7a8]">
+
+                            Explore Collection
+
+                            <ArrowRight
+                                size={17}
+                                className="transition group-hover:translate-x-1"
+                            />
+
                         </button>
-                        <button
-                            onClick={() => navigate("/books")}
-                            className="flex items-center gap-2 rounded-md border border-[#E7DFCE] bg-white px-6 py-3 text-[14px] font-semibold text-[#2B2620] transition-colors hover:border-[#C9A876]"
-                        >
-                            <Play size={14} />
-                            Browse books
+
+                        <button className="border border-[#e2d5b8]/40 bg-white/5 px-7 py-4 text-sm uppercase tracking-wider text-[#eee3cb] backdrop-blur-sm transition hover:bg-white/10">
+
+                            Our Library
+
                         </button>
+
                     </div>
 
-                    <div className="mt-9 flex items-center gap-3">
-                        <div className="flex -space-x-2">
-                            {["#2F6FED", "#7A8B6F", "#B65C4A", "#D9B65C"].map((c, i) => (
-                                <span
-                                    key={i}
-                                    className="h-8 w-8 rounded-full border-2 border-[#F7F1E6]"
-                                    style={{ background: c }}
-                                />
-                            ))}
+                    {/* Bottom Information */}
+                    <div className="mt-20 flex flex-col gap-6 border-t border-[#d8c7a3]/25 pt-7 sm:flex-row sm:items-center sm:justify-between">
+
+                        <div className="flex items-center gap-3">
+
+                            <Clock3
+                                size={18}
+                                strokeWidth={1.3}
+                                className="text-[#d6c08a]"
+                            />
+
+                            <div>
+                                <p className="text-[10px] uppercase tracking-wider text-[#bcae96]">
+                                    Library Hours
+                                </p>
+
+                                <p className="mt-1 text-sm text-[#eee3cb]">
+                                    Everyday · 9:00 AM — 9:00 PM
+                                </p>
+                            </div>
+
                         </div>
-                        <div className="text-[12.5px] text-[#8C8375]">
-                            <span className="font-semibold text-[#2B2620]">15,000+ readers</span>
-                            <br />
-                            Filling their shelves daily
+
+                        <div className="flex items-center gap-3">
+
+                            <BookOpen
+                                size={18}
+                                strokeWidth={1.3}
+                                className="text-[#d6c08a]"
+                            />
+
+                            <div>
+                                <p className="text-[10px] uppercase tracking-wider text-[#bcae96]">
+                                    Collection
+                                </p>
+
+                                <p className="mt-1 text-sm text-[#eee3cb]">
+                                    120,000+ books & resources
+                                </p>
+                            </div>
+
                         </div>
+
+                        <button className="flex items-center gap-2 text-sm text-[#d6c08a]">
+                            View Catalogue
+                            <ArrowRight size={15} />
+                        </button>
+
                     </div>
+
                 </div>
 
-                {/* Right: shelf visual */}
-                <div className="relative rounded-2xl border border-[#E7DFCE] bg-[#FBF7EF] p-8 shadow-[0_20px_40px_-20px_rgba(43,38,32,0.25)]">
-                    <p className="mb-5 text-[12px] font-semibold uppercase tracking-wide text-[#8C8375]">
-                        Currently trending
-                    </p>
-                    <div className="flex gap-4 overflow-x-auto pb-4">
-                        {SHELF_PREVIEW.map((b, i) => (
-                            <BookCard key={i} title={b.title} author={b.author} paletteIndex={b.paletteIndex} />
-                        ))}
-                    </div>
-                    <div
-                        className="h-3 w-full rounded-sm"
-                        style={{
-                            background: "linear-gradient(180deg, #C9A876 0%, #A9835A 55%, #8B6F47 100%)",
-                            boxShadow: "0 6px 10px -4px rgba(43,38,32,0.35), inset 0 1px 0 rgba(255,255,255,0.25)",
-                        }}
-                    />
-                    <div className="absolute -right-4 -top-4 rounded-lg bg-[#2B2620] px-4 py-2.5 text-white shadow-lg">
-                        <p className="text-[10px] uppercase tracking-wide text-white/60">Catalog</p>
-                        <p className="text-[16px] font-semibold" style={{ fontFamily: "'Fraunces', serif" }}>
-                            2,450+ titles
-                        </p>
-                    </div>
-                </div>
             </div>
+
+            {/* Search dock */}
+            <div className="absolute bottom-0 left-1/2 z-20 w-[calc(100%-32px)] max-w-4xl -translate-x-1/2 translate-y-1/2">
+
+                <div className="flex flex-col gap-2 rounded-2xl border border-[#d9c8a7]/50 bg-[#f8f3e9]/95 p-3 shadow-2xl backdrop-blur-xl md:flex-row">
+
+                    <div className="flex flex-1 items-center gap-3 rounded-xl bg-white px-5">
+
+                        <Search
+                            size={19}
+                            className="text-[#8b7c68]"
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Search books, authors, subjects..."
+                            className="w-full bg-transparent py-4 text-sm text-[#30251f] outline-none placeholder:text-[#9c9183]"
+                        />
+
+                    </div>
+
+                    <button className="rounded-xl bg-[#30251f] px-8 py-4 text-sm font-semibold text-[#f6eddc] transition hover:bg-[#211a16]">
+                        Search Library
+                    </button>
+
+                </div>
+
+            </div>
+
         </section>
     );
 }
